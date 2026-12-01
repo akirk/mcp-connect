@@ -167,6 +167,11 @@ class Plugin {
 			return;
 		}
 
+		// Only load discovery for visitors who can access the tools endpoint.
+		if ( ! is_user_logged_in() && ! $this->settings->is_discovery_public() ) {
+			return;
+		}
+
 		/**
 		 * Filter whether to load the bridge script on this request.
 		 *
