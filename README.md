@@ -123,7 +123,7 @@ npm install && npx playwright install chromium
 npm run test:e2e          # Playwright Test; boots WordPress with wp-playground-cli (tests/e2e/playground.js)
 ```
 
-`vendor/` holds the bundled MCP Adapter and is not committed, so a checkout needs `composer install` before it runs. What ships is built by CI: every push produces a `dist/<branch>` branch with the production dependencies installed (`.github/workflows/build-dist.yml`), which is what the Playground link above installs and what a release would be built from.
+`vendor/` holds the bundled MCP Adapter and is not committed, so a checkout needs `composer install` before it runs. Pushes to `main` produce `dist/main` with production dependencies and the generated Jetpack autoloader (`.github/workflows/build-dist.yml`). Playground installs the source first, then `vendor/` from upstream `dist/main`, and activates the plugin after both are present. PR links pin the source to the exact PR commit, including forks; dependency changes must reach `main` before they appear in these previews. The PR-link workflow reads blueprint JSON without checking out or running PR code.
 
 The e2e suite runs against the bundled adapter. Set `MCP_ADAPTER_PLUGIN=1` to also install the standalone MCP Adapter plugin from the pinned 0.7.0 GitHub release and exercise the two side by side — `MCP_ADAPTER_ZIP=<url>` picks another release, `MCP_ADAPTER_DIR=/path/to/mcp-adapter` mounts a local checkout instead (works offline). Set `PLAYGROUND_URL` to run the specs against a site that is already running (`npx playwright test --ui` works too). All of it runs in GitHub Actions on every push, with the e2e suite covering both the bundled and the standalone adapter.
 

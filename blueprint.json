@@ -16,13 +16,31 @@
 			"pluginData": {
 				"resource": "git:directory",
 				"url": "https://github.com/akirk/mcp-connect",
-				"ref": "dist/main",
+				"ref": "main",
 				"refType": "branch"
 			},
 			"options": {
-				"activate": true,
+				"activate": false,
 				"targetFolderName": "mcp-connect"
 			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/akirk/mcp-connect",
+				"ref": "dist/main",
+				"refType": "branch",
+				"path": "vendor"
+			},
+			"options": {
+				"activate": false,
+				"targetFolderName": "mcp-connect/vendor"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "mcp-connect/mcp-connect.php"
 		}
 	]
 }
