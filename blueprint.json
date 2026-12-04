@@ -1,46 +1,46 @@
 {
-	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
-	"meta": {
-		"title": "MCP Connect",
-		"description": "Connect Claude.ai, Claude Code, ChatGPT, Codex, Cursor and other AI clients to your site's MCP servers with a normal sign-in.",
-		"author": "Alex Kirk",
-		"categories": [
-			"AI"
-		]
-	},
-	"landingPage": "/wp-admin/tools.php?page=mcp-connect",
-	"login": true,
-	"steps": [
-		{
-			"step": "installPlugin",
-			"pluginData": {
-				"resource": "git:directory",
-				"url": "https://github.com/akirk/mcp-connect",
-				"ref": "main",
-				"refType": "branch"
-			},
-			"options": {
-				"activate": false,
-				"targetFolderName": "mcp-connect"
-			}
-		},
-		{
-			"step": "installPlugin",
-			"pluginData": {
-				"resource": "git:directory",
-				"url": "https://github.com/akirk/mcp-connect",
-				"ref": "dist/main",
-				"refType": "branch",
-				"path": "vendor"
-			},
-			"options": {
-				"activate": false,
-				"targetFolderName": "mcp-connect/vendor"
-			}
-		},
-		{
-			"step": "activatePlugin",
-			"pluginPath": "mcp-connect/mcp-connect.php"
-		}
-	]
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "MCP Connect",
+        "description": "Connect Claude.ai, Claude Code, ChatGPT, Codex, Cursor and other AI clients to your site's MCP servers with a normal sign-in.",
+        "author": "Alex Kirk",
+        "categories": [
+            "AI"
+        ]
+    },
+    "landingPage": "/wp-admin/tools.php?page=mcp-connect",
+    "login": true,
+    "steps": [
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "git:directory",
+                "url": "https://github.com/akirk/mcp-connect",
+                "ref": "dist/main",
+                "refType": "branch"
+            },
+            "options": {
+                "activate": false,
+                "targetFolderName": "mcp-connect"
+            }
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "git:directory",
+                "url": "https://github.com/akirk/mcp-connect",
+                "ref": "dist/main",
+                "refType": "branch",
+                "path": "vendor"
+            },
+            "options": {
+                "activate": false,
+                "targetFolderName": "mcp-connect/vendor"
+            }
+        },
+        {
+            "step": "activatePlugin",
+            "pluginPath": "mcp-connect/mcp-connect.php"
+        }
+    ]
 }
